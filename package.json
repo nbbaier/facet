@@ -14,7 +14,7 @@
     "@clerk/nextjs": "^7.9.11",
     "@libsql/client": "^0.18.0",
     "nanoid": "^6.0.2",
-    "next": "^16.3.8",
+    "next": "^16.5.3",
     "normalize-url": "^9.0.1",
     "react": "^19.3.0",
     "react-dom": "^19.3.0"
