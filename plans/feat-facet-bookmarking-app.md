@@ -167,9 +167,10 @@ END;
 - [ ] Create URL normalization function
 
   ```typescript
+  import crypto from "crypto";
+
   // lib/url.ts
   import normalizeUrl from "normalize-url";
-  import crypto from "crypto";
 
   const TRACKING_PARAMS = [
     "utm_source",
@@ -205,9 +206,10 @@ END;
   // app/actions.ts
   "use server";
   import { auth } from "@clerk/nextjs/server";
+  import { nanoid } from "nanoid";
+
   import { db } from "@/lib/db";
   import { normalizeBookmarkUrl, hashUrl } from "@/lib/url";
-  import { nanoid } from "nanoid";
 
   export async function createBookmark(formData: FormData) {
     const { userId } = await auth();

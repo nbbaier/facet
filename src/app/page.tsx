@@ -1,10 +1,11 @@
-import { auth } from "@clerk/nextjs/server";
 import { SignInButton } from "@clerk/nextjs";
+import { auth } from "@clerk/nextjs/server";
 import { Suspense } from "react";
+
+import { BookmarkCard } from "@/components/bookmark-card";
 import { BookmarkForm } from "@/components/bookmark-form";
 import { ReviewSection } from "@/components/review-section";
 import { SearchInput } from "@/components/search-input";
-import { BookmarkCard } from "@/components/bookmark-card";
 import { getReviewItems, searchBookmarks, getAllBookmarks } from "@/lib/review";
 
 interface PageProps {

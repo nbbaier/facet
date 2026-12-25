@@ -1,6 +1,7 @@
-import type { Metadata } from "next";
 import { ClerkProvider, SignInButton, UserButton } from "@clerk/nextjs";
 import { auth } from "@clerk/nextjs/server";
+import type { Metadata } from "next";
+
 import "./globals.css";
 
 export const metadata: Metadata = {

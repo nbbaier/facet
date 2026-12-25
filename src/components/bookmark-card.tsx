@@ -1,8 +1,9 @@
 "use client";
 
+import { useTransition } from "react";
+
 import { markReviewed, archiveBookmark, deleteBookmark } from "@/app/actions";
 import type { Bookmark } from "@/lib/review";
-import { useTransition } from "react";
 
 interface BookmarkCardProps {
   bookmark: Bookmark;
