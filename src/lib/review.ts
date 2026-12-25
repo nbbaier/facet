@@ -41,7 +41,8 @@ export async function getReviewItems(userId: string): Promise<ReviewSection[]> {
       `,
       args: [
         userId,
-        now - 7 * 86_400_000, // Only show if not reviewed in last week
+        // Only show if not reviewed in last week
+        now - 7 * 86_400_000,
         now - period.endDays * 86_400_000,
         now - period.startDays * 86_400_000,
         period.limit,

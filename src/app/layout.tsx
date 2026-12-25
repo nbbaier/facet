@@ -26,7 +26,10 @@ export default async function RootLayout({
                 <UserButton />
               ) : (
                 <SignInButton mode="modal">
-                  <button className="rounded-lg bg-white px-4 py-2 text-sm text-black transition-colors hover:bg-zinc-200">
+                  <button
+                    type="button"
+                    className="rounded-lg bg-white px-4 py-2 text-sm text-black transition-colors hover:bg-zinc-200"
+                  >
                     Sign in
                   </button>
                 </SignInButton>

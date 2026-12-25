@@ -19,9 +19,7 @@ export async function createBookmark(formData: FormData) {
   }
 
   // Validate URL
-  try {
-    new URL(url);
-  } catch {
+  if (!URL.canParse(url)) {
     throw new Error("Invalid URL");
   }
 
