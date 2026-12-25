@@ -1,8 +1,9 @@
 "use client";
 
+import { useTransition } from "react";
+
 import { markReviewed, archiveBookmark, deleteBookmark } from "@/app/actions";
 import type { Bookmark } from "@/lib/review";
-import { useTransition } from "react";
 
 interface BookmarkCardProps {
   bookmark: Bookmark;
@@ -124,6 +125,7 @@ export function BookmarkCard({ bookmark }: BookmarkCardProps) {
 
       <div className="mt-3 flex gap-2 opacity-0 transition-opacity group-hover:opacity-100">
         <button
+          type="button"
           onClick={handleReviewed}
           disabled={isPending}
           className="rounded bg-zinc-800 px-3 py-1 text-xs text-zinc-300 transition-colors hover:bg-zinc-700 disabled:opacity-50"
@@ -131,6 +133,7 @@ export function BookmarkCard({ bookmark }: BookmarkCardProps) {
           Reviewed
         </button>
         <button
+          type="button"
           onClick={handleArchive}
           disabled={isPending}
           className="rounded bg-zinc-800 px-3 py-1 text-xs text-zinc-300 transition-colors hover:bg-zinc-700 disabled:opacity-50"
@@ -138,6 +141,7 @@ export function BookmarkCard({ bookmark }: BookmarkCardProps) {
           Archive
         </button>
         <button
+          type="button"
           onClick={handleDelete}
           disabled={isPending}
           className="rounded bg-zinc-800 px-3 py-1 text-xs text-red-400 transition-colors hover:bg-zinc-700 disabled:opacity-50"

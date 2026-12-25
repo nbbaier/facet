@@ -12,15 +12,19 @@ export default defineConfig({
     ".cachebro/**",
     ".oc/**",
   ],
-  // Phase 2: re-enable one at a time. Violation counts as of 2026-11-18.
   rules: {
-    "func-style": "off", // 20
-    "react/button-has-type": "off", // 5
-    "no-inline-comments": "off", // 2
-    "typescript/no-non-null-assertion": "off", // 2
-    "no-alert": "off", // 1
-    "no-await-in-loop": "off", // 1
-    "no-nested-ternary": "off", // 1
-    "no-new": "off", // 1
+    // The preset asks for function expressions; this codebase uses
+    // declarations for components and helpers, with arrows for callbacks.
+    "func-style": ["error", "declaration", { allowArrowFunctions: true }],
   },
+  overrides: [
+    {
+      // confirm() is a deliberate guard before a permanent delete; it is
+      // accessible and a custom dialog would add UI for a single use.
+      files: ["src/components/bookmark-card.tsx"],
+      rules: {
+        "no-alert": "off",
+      },
+    },
+  ],
 });

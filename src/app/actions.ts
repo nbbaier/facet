@@ -2,6 +2,7 @@
 import { auth } from "@clerk/nextjs/server";
 import { nanoid } from "nanoid";
 import { revalidatePath } from "next/cache";
+
 import { db } from "@/lib/db";
 import { hashUrl, normalizeBookmarkUrl } from "@/lib/url";
 
@@ -19,9 +20,7 @@ export async function createBookmark(formData: FormData) {
   }
 
   // Validate URL
-  try {
-    new URL(url);
-  } catch {
+  if (!URL.canParse(url)) {
     throw new Error("Invalid URL");
   }
 

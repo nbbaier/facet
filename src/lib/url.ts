@@ -1,5 +1,6 @@
-import normalizeUrl from "normalize-url";
 import crypto from "node:crypto";
+
+import normalizeUrl from "normalize-url";
 
 const TRACKING_PARAMS = [
   "utm_source",

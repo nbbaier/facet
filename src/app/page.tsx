@@ -1,10 +1,11 @@
-import { auth } from "@clerk/nextjs/server";
 import { SignInButton } from "@clerk/nextjs";
+import { auth } from "@clerk/nextjs/server";
 import { Suspense } from "react";
+
+import { BookmarkCard } from "@/components/bookmark-card";
 import { BookmarkForm } from "@/components/bookmark-form";
 import { ReviewSection } from "@/components/review-section";
 import { SearchInput } from "@/components/search-input";
-import { BookmarkCard } from "@/components/bookmark-card";
 import { getReviewItems, searchBookmarks, getAllBookmarks } from "@/lib/review";
 
 interface PageProps {
@@ -101,7 +102,10 @@ export default async function Home({ searchParams }: PageProps) {
           through time-based review.
         </p>
         <SignInButton mode="modal">
-          <button className="rounded-lg bg-white px-6 py-3 font-medium text-black transition-colors hover:bg-zinc-200">
+          <button
+            type="button"
+            className="rounded-lg bg-white px-6 py-3 font-medium text-black transition-colors hover:bg-zinc-200"
+          >
             Get started
           </button>
         </SignInButton>

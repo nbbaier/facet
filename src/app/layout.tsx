@@ -1,6 +1,7 @@
-import type { Metadata } from "next";
 import { ClerkProvider, SignInButton, UserButton } from "@clerk/nextjs";
 import { auth } from "@clerk/nextjs/server";
+import type { Metadata } from "next";
+
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -26,7 +27,10 @@ export default async function RootLayout({
                 <UserButton />
               ) : (
                 <SignInButton mode="modal">
-                  <button className="rounded-lg bg-white px-4 py-2 text-sm text-black transition-colors hover:bg-zinc-200">
+                  <button
+                    type="button"
+                    className="rounded-lg bg-white px-4 py-2 text-sm text-black transition-colors hover:bg-zinc-200"
+                  >
                     Sign in
                   </button>
                 </SignInButton>

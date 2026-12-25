@@ -1,13 +1,24 @@
 "use client";
 
-import { createBookmark } from "@/app/actions";
 import { useActionState, useRef, useEffect } from "react";
+
+import { createBookmark } from "@/app/actions";
 
 type FormState = {
   message: string;
   type: "success" | "error" | "duplicate" | null;
   saveCount?: number;
 } | null;
+
+function getMessageColor(type: NonNullable<FormState>["type"]) {
+  if (type === "error") {
+    return "text-red-400";
+  }
+  if (type === "duplicate") {
+    return "text-yellow-400";
+  }
+  return "text-green-400";
+}
 
 async function createBookmarkAction(
   _prevState: FormState,
@@ -72,15 +83,7 @@ export function BookmarkForm() {
       </div>
 
       {state && (
-        <p
-          className={`text-sm ${
-            state.type === "error"
-              ? "text-red-400"
-              : state.type === "duplicate"
-                ? "text-yellow-400"
-                : "text-green-400"
-          }`}
-        >
+        <p className={`text-sm ${getMessageColor(state.type)}`}>
           {state.message}
         </p>
       )}
