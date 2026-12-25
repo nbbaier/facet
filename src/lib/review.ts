@@ -25,11 +25,10 @@ const REVIEW_PERIODS = [
 
 export async function getReviewItems(userId: string): Promise<ReviewSection[]> {
   const now = Date.now();
-  const sections: ReviewSection[] = [];
-
-  for (const period of REVIEW_PERIODS) {
-    const result = await db.execute({
-      sql: `
+  return await Promise.all(
+    REVIEW_PERIODS.map(async (period) => {
+      const result = await db.execute({
+        sql: `
         SELECT id, url, title, source_type, note, save_count, created_at, saved_at
         FROM bookmarks
         WHERE user_id = ?
@@ -39,23 +38,22 @@ export async function getReviewItems(userId: string): Promise<ReviewSection[]> {
         ORDER BY save_count DESC, saved_at DESC
         LIMIT ?
       `,
-      args: [
-        userId,
-        // Only show if not reviewed in last week
-        now - 7 * 86_400_000,
-        now - period.endDays * 86_400_000,
-        now - period.startDays * 86_400_000,
-        period.limit,
-      ],
-    });
+        args: [
+          userId,
+          // Only show if not reviewed in last week
+          now - 7 * 86_400_000,
+          now - period.endDays * 86_400_000,
+          now - period.startDays * 86_400_000,
+          period.limit,
+        ],
+      });
 
-    sections.push({
-      name: period.name,
-      bookmarks: result.rows as unknown as Bookmark[],
-    });
-  }
-
-  return sections;
+      return {
+        name: period.name,
+        bookmarks: result.rows as unknown as Bookmark[],
+      };
+    })
+  );
 }
 
 export async function getAllBookmarks(userId: string): Promise<Bookmark[]> {

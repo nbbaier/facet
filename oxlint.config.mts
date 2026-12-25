@@ -16,11 +16,7 @@ export default defineConfig({
   rules: {
     // 20
     "func-style": "off",
-    // 2
-    "typescript/no-non-null-assertion": "off",
     // 1
     "no-alert": "off",
-    // 1
-    "no-await-in-loop": "off",
   },
 });
