@@ -16,7 +16,15 @@ export default defineConfig({
   rules: {
     // 20
     "func-style": "off",
-    // 1
-    "no-alert": "off",
   },
+  overrides: [
+    {
+      // confirm() is a deliberate guard before a permanent delete; it is
+      // accessible and a custom dialog would add UI for a single use.
+      files: ["src/components/bookmark-card.tsx"],
+      rules: {
+        "no-alert": "off",
+      },
+    },
+  ],
 });
