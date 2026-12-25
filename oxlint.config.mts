@@ -12,10 +12,10 @@ export default defineConfig({
     ".cachebro/**",
     ".oc/**",
   ],
-  // Phase 2: re-enable one at a time. Violation counts as of 2026-11-18.
   rules: {
-    // 20
-    "func-style": "off",
+    // The preset asks for function expressions; this codebase uses
+    // declarations for components and helpers, with arrows for callbacks.
+    "func-style": ["error", "declaration", { allowArrowFunctions: true }],
   },
   overrides: [
     {
